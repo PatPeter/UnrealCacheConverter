@@ -1,5 +1,7 @@
 #include "ucc.h"
 
+bool debug = true;
+
 void main() {
 	bool bChose = false; // while user has not inputted a valid response
 	char cChoice; // first character of input from user
@@ -89,7 +91,6 @@ void CheckFolders(short sID) {
 		
 		default:
 			cout << "Fatal Error!\n";
-			break;
 	}
 	//delete[] files;
 }
@@ -104,10 +105,15 @@ void CurrentWorkingDirectory() {
 	LPTSTR cwd = new TCHAR[256];
 	GetCurrentDirectory(buffer,cwd); // http://msdn.microsoft.com/en-us/library/aa364934%28v=VS.85%29.aspx
 
+	//char *cwdc = new char[256];
+	//strcpy_s(cwdc,buffer,cwd);
+	strcat_s(cwd,256,"\\Cache");
+
 	cout << cwd << endl;
 	CheckCache(cwd);
 
-	delete cwd;
+	//delete[] cwdc;
+	delete[] cwd;
 }
 
 void GameDir(const char *cRoot,
@@ -118,7 +124,8 @@ void GameDir(const char *cRoot,
 	char *cBuffer = new char[256];
 	cout << sizeof(&cBuffer) << endl;
 	strcpy_s(cBuffer,256,cRoot); // http://msdn.microsoft.com/en-us/library/td1esda9%28VS.80%29.aspx
-	cout << "Copied!\n";
+	if (debug)
+		cout << "Copied!\n";
 
 	char *cDirectory = new char[64];
 	char *cName = new char[32];
@@ -144,11 +151,16 @@ void GameDir(const char *cRoot,
 			cout << "Fatal error!\n";
 			break;
 	}
-	cout << "Copied!\n";
+	if (debug)
+		cout << "Copied!\n";
 
-	cout << cDirectory << endl;
+	if (debug)
+		cout << cDirectory << endl;
+
 	strcat_s(cBuffer,256,cDirectory);
-	cout << "Copied!\n";
+
+	if (debug)
+		cout << "Copied!\n";
 
 	/*errno_t enStrCat;
 	try {
@@ -164,7 +176,8 @@ void GameDir(const char *cRoot,
 	//const char *full = new const char[256];
 	//full = cBuffer;
 	
-	cout << cBuffer << endl;
+	if (debug)
+		cout << cBuffer << endl;
 
 	DWORD dwExists = GetFileAttributes(cBuffer);
 	if (dwExists == INVALID_FILE_ATTRIBUTES) {
@@ -183,12 +196,14 @@ void CheckCache(const char *cCacheDir) {
 	cout << sizeof(&cCacheFile) << endl;
 	strcpy_s(cCacheFile,256,cCacheDir);
 	strcat_s(cCacheFile,256,"\\cache.ini");
-	cout << cCacheFile << endl;
+	if (debug)
+		cout << cCacheFile << endl;
 
 	char *cCacheLog = new char[256];
 	strcpy_s(cCacheLog,256,cCacheDir);
 	strcat_s(cCacheLog,256,"\\ucc.log");
-	cout << cCacheLog << endl;
+	if (debug)
+		cout << cCacheLog << endl;
 
 	LPCSTR lpCacheDir = new char[256];
 	lpCacheDir = cCacheFile;
@@ -235,9 +250,15 @@ void ConvertCache(const char *cCacheDir,
 				cCStr = (char *) line.c_str();
 
 				cHash = strtok_s(cCStr,"=",&token1); // http://msdn.microsoft.com/en-us/library/ftsafwz3%28VS.80%29.aspx
+				if (debug)
+					cout << cHash << endl;
 
 				cFile = strtok_s(cCStr,"=",&token2);
+				if (debug)
+					cout << cFile << endl;
 				
+				cin.get();
+
 				// Copy the hash to a larger string
 				strcpy_s(cHashCode,64,cHash);
 				strcat_s(cHashCode,64,".uxx");
@@ -250,9 +271,10 @@ void ConvertCache(const char *cCacheDir,
 				char *cDateTime = new char[32];
 				
 				time(&rawtime);
-				timeinfo = localtime(&rawtime);
+				//timeinfo = localtime(&rawtime); 
+				localtime_s(timeinfo,&rawtime); // http://msdn.microsoft.com/en-us/library/a442x3ye%28v=vs.80%29.aspx
 				//localtime_s(timeinfo,&rawtime);
-				strftime(cDateTime,32,"%Y-%m-%d %H:%M:%S - ",timeinfo);
+				strftime(cDateTime,32,"%Y-%m-%d %H:%M:%S - ",timeinfo); // http://www.cplusplus.com/reference/clibrary/ctime/strftime/
 
 				if (result == 0) {
 					cout << cDateTime << "Renamed " << cHashCode << " to " << cFileName << endl;
@@ -269,7 +291,7 @@ void ConvertCache(const char *cCacheDir,
 	fCacheFile.close();
 	fCacheLog.close();
 	fCacheFile.clear();
-	remove(cCacheFile);
+	//remove(cCacheFile);
 
 	//fCacheFile.open(cCacheFile,ios::in | ios::out | ios::trunc);
 	//fCacheFile << "[Cache]" << endl;
