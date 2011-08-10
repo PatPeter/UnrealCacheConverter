@@ -1,4 +1,4 @@
-#include "ucc.h"
+#include "ucc.hpp"
 
 void main() {
 	UCC converter;
@@ -9,7 +9,7 @@ void main() {
 	bool bRepeat = false; // while user wants to keep converting folders
 	char cYesNo; // verification character to convert another directory
 	while (!bChose) {
-		cout << "Please choose which game you would like to\nconvert and save cache files for\n";
+		cout << "[UCC] Please choose which game you would like to\nconvert and save cache files for\n";
 		cout << "	1-Current Directory\n";
 		cout << "	2-Unreal Tornament 2004 (Program Files)\n";
 		cout << "	3-Red Orchestra (Steam)\n";
@@ -20,41 +20,21 @@ void main() {
 			bChose = true;
 			converter.GameDir(iOption);
 		} else {
-			cout << "[UCC] Invalid choice! Please try again.\n\n";
+			cout << "[UCC] Invalid choice! Please try again.\n";
 		}
-		/*switch (iOption) {
-			case 1:
-				converter.CurrentWorkingDirectory();
-				break;
-			
-			case 2:
-				converter.CheckFolders(iOption);
-				break;
-			
-			case 3:
-				converter.CheckFolders(iOption);
-				break;
-			
-			case 4:
-				converter.CheckFolders(iOption);
-				break;
-			
-			default:
-				cout << "Invalid choice! Please try again.\n\n";
-				break;
-		}*/
 
 		/**
 		 * Loop to ask user whether he/she wants to run the program again
 		 */
 		bRepeat = true;
-		do {
-			cout << "\nWould you like to convert the cache for another game? (y/n)\n";
+		do { // If a normal while it will always happen twice
+			cout << "[UCC] Would you like to convert the cache for another game? (y/n)\n";
 			cin >> setw(1) >> cYesNo;
 			if (cYesNo == 'y') {
-				bRepeat = false;
 				bChose = false;
+				bRepeat = false;
 			} else {
+				bChose = true;
 				bRepeat = false;
 			} /* else if (cYesNo == 'n') {
 				bRepeat = true;
@@ -65,7 +45,10 @@ void main() {
 			}*/
 
 		} while (bRepeat);
-		//cin.sync();
-		//cin.get();
 	}
 }
+/**
+ * CHANGELOG
+ * 2011-08-11 03:09 - Finished Unreal Cache Converter Alpha.
+ * 2011-08-13 21:48 - Fixed bug where inputting an incorrect number would cause the yes/no to loop.
+ */
