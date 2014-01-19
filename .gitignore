@@ -1,0 +1,15 @@
+Archive
+Debug
+ipch
+Release
+*.sdf
+*.suo
+UnrealCacheConverter/Animations
+UnrealCacheConverter/Cache
+UnrealCacheConverter/Debug
+UnrealCacheConverter/Maps
+UnrealCacheConverter/Release
+UnrealCacheConverter/Sounds
+UnrealCacheConverter/StaticMeshes
+UnrealCacheConverter/System
+UnrealCacheConverter/Textures
